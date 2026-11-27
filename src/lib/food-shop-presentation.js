@@ -1,5 +1,5 @@
 import { normalizeShopEntryTemplateId } from './app-entry-presentation'
-import { projectAssetUrl } from './project-assets'
+import { getBundledProjectAssetPath, projectAssetUrl, resolveLegacyProjectAssetUrl } from './project-assets'
 
 const FOOD_DELIVERY_PUBLIC_ASSET_PATH = 'images/ui-assets/apps/food-delivery/'
 
@@ -20,6 +20,8 @@ export const resolveFoodDeliveryAssetUrl = (
 ) => {
   if (typeof value !== 'string' || !value.trim()) return ''
   const url = value.trim()
+  const bundledUrl = resolveLegacyProjectAssetUrl(url)
+  if (bundledUrl !== url) return bundledUrl
   if (!/^https?:\/\//i.test(url)) {
     const assetPath = localFoodDeliveryAssetPath(url)
     if (!assetPath) return url
@@ -36,6 +38,11 @@ export const resolveFoodDeliveryAssetUrl = (
   } catch {
     return url
   }
+}
+
+export const foodDeliveryAssetKey = (url) => {
+  const path = localFoodDeliveryAssetPath(getBundledProjectAssetPath(url) || url)
+  return path.slice(FOOD_DELIVERY_PUBLIC_ASSET_PATH.length)
 }
 
 export const FOOD_SHOP_DEFAULT_TEMPLATE_BY_RESTAURANT_ID = Object.freeze({

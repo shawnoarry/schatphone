@@ -128,57 +128,14 @@ npm.cmd run build
 
 ### 4.1 Project Asset Publishing
 
-Repository-owned artwork uses the personal SchatPhone image bed as its development and production source.
+Repository-owned runtime images are served by the same deployment as SchatPhone. Add only approved runtime versions under `public/schatphone-assets/`. Map their stable source paths to actual filenames in `config/bundled-project-assets.json`; `src/lib/project-assets.js` supplies the configured app base for GitHub Pages, Vercel, Cloudflare, and development.
 
-- public runtime files use `schatphone-assets/`;
-- masters, generation sources, and visual candidates that are not byte-identical to a runtime file use protected `schatphone-source/`;
-- owner Gallery media will use `schatphone-user/` through a separate future application Adapter;
-- a byte-identical master and runtime export are uploaded once, under the public runtime key;
-- PWA/install/offline bootstrap icons remain in Git.
+1. Keep source images, working files, and candidates in the device's registered source archive. Verify reusable originals by size and SHA-256 before converting anything.
+2. Preserve transparency, dimensions, and reviewed map accuracy. Use WebP when a smaller version passes the visual review, and keep SVG and already suitable WebP files unchanged. Use a new filename when changing the content of an established runtime image.
+3. Stage the manifest with its runtime files. The Git hook and CI check the bundled paths and formats offline. Verify actual image loading on the affected routes before publishing.
 
-Project publishing uses a long-lived `SCHATPHONE_IMGBED_PROJECT_TOKEN` with `upload + list` only. It has no `delete + manage` permission and is distinct from both the retired migration token and the future Gallery device token. The owner keeps the shared value in the password-manager entry for `cloudflare-imgbed-7z3.pages.dev` named `SchatPhone-Project-Publisher`. Every workstation that publishes retrieves that same value and configures it in its own ignored `.env.local`; neither the token nor any workstation-specific archive path is project configuration.
+`config/project-assets.json` records the historical image-bed objects for provenance and recovery. The historical upload/archive commands are retained for explicit recovery work. Ordinary commits and deployments use the bundled files and do not upload project assets. Personal Gallery URLs and the separately scoped owner image-bed Adapter retain their existing boundary.
 
-One-time setup is portable across the home and office PCs:
-
-1. pull the repository and run `npm install` so the tracked Git hook is active;
-2. create or update that workstation's ignored `.env.local` from `.env.example` without copying another workstation's unrelated local settings;
-3. retrieve `SchatPhone-Project-Publisher` from the owner's synchronized password manager and set only `SCHATPHONE_IMGBED_PROJECT_TOKEN` to its password value;
-4. keep `SCHATPHONE_IMGBED_BASE_URL` at the tracked example value unless the image-bed deployment itself changes.
-
-Normal project publishing does not use `SCHATPHONE_IMGBED_TOKEN`, the Hugging Face repository credential, or a local archive path. A workstation that only runs the application needs none of these credentials; a workstation that publishes new repository-owned artwork needs only `SCHATPHONE_IMGBED_PROJECT_TOKEN`.
-
-The repeatable production flow is identical on both PCs and does not require a manual upload command. Its small JSON work item is called an **asset upload list** (`素材上传清单`). Confirming this list only tells the automated publisher which local bytes and destinations to process; it is not artwork approval, does not mean the image is final, and does not prevent later replacement. A changed image is uploaded as new SHA-256 content and the registry/runtime reference is updated in the later change.
-
-1. Generate assets under ignored `output/imagegen/`.
-2. Add the relevant visual assets to a confirmed local asset upload list with one or more repeated `--runtime <local>=<remote>` and `--source <local>=<remote>` mappings. The list is a small credential-free JSON document that references the original files; it is not another copy of their bytes. Runtime artwork goes to `schatphone-assets/`; masters, generation sources, and candidates go to `schatphone-source/`. Audit screenshots, Playwright reports, contact sheets, prompts, JSON/JSONL request records, and acceptance notes are not image-bed payloads:
-
-```powershell
-npm.cmd run assets:prepare -- --batch <id> --runtime <local>=<remote> --source <local>=<remote> --confirm --confirmation-source <reason>
-```
-
-3. Create the Git commit normally. The tracked pre-commit hook discovers confirmed asset upload lists and automatically publishes them before the commit is finalized.
-
-For a pending plan, the hook splits work into batches of at most 10 files and 40 MiB, verifies the server response, downloads every public/protected object into memory, compares byte length and SHA-256, updates and stages `config/project-assets.json`, then removes the verified plan, result record, and exact `output/imagegen/` source paths. The verification download does not create another local image copy.
-
-If the project token is missing or the network/upload/remote-verification step is temporarily unavailable, the hook does not block the commit. It force-stages only the confirmed upload list and its exact `output/imagegen/` entries as a credential-free Git fallback so another PC can pull and continue. Every later commit retries the same idempotent upload. After a successful retry, the hook stages deletion of those temporary Git files and keeps only the registry-backed image-bed references. Invalid lists, conflicting remote keys, duplicate bytes under different keys, and a local file changed after list confirmation remain hard failures rather than fallback conditions. The fallback deliberately trades a rare temporary increase in Git history for uninterrupted cross-PC handoff.
-
-`npm.cmd run assets:publish -- --plan .imgbed-publish/<id>.plan.json --execute` remains available as a repair/diagnostic command, but it is not part of the normal user workflow.
-
-The one-time repository migration has two additional offline controls. Its `--destination` is always supplied explicitly for the current device; a workstation that does not keep a local master archive does not need that directory.
-
-```powershell
-npm.cmd run imgbed:registry-sync -- --plan <path> --results <path> --batch <id> --execute
-npm.cmd run imgbed:archive -- --plan <path> --results <path> --destination <archive-root> --execute
-npm.cmd run imgbed:archive-remove -- --manifest <path> --plan <path> --results <path> --references-migrated --execute
-```
-
-Registry sync refuses incomplete or mismatched verification results. Archive first copies every primary and alias path, checks destination capacity, recomputes size and SHA-256, copies credential-free records, and writes an archive manifest. Removal is deliberately separate: it revalidates the archive manifest against the original approved plan and complete result document, rechecks both archive and source bytes, and accepts only paths named by that plan.
-
-An independently approved follow-up batch may share a dated archive root by adding `--manifest-name <batch>-archive-manifest.json`. The archive tool rejects repository-local destinations, including cross-drive path ambiguities, and never replaces the default manifest unless that exact name is requested.
-
-The tracked `.githooks/pre-commit` runs automatic pending publication before `assets:check --staged`. With no confirmed pending upload list it performs no network request and does not require a token. `npm install` activates the shared hooks through the repository `prepare` script. CI never receives the token or uploads; its offline check accepts only fallback media covered exactly by a tracked confirmed list and rejects all other local project media. Version-1 JSON keeps the internal `approved` and `approvalSource` field names solely for compatibility with existing lists on either PC; project language and behavior use “asset upload list,” and those fields never represent an art-final decision.
-
-Do not commit `.env.local`, any token, or generated source files outside the hook's exact temporary fallback. Do not use a protected `schatphone-source/` URL as a browser runtime source.
 
 ## 5. OpenCLI
 

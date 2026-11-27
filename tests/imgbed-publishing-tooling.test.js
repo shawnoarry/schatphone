@@ -267,12 +267,11 @@ describe('image-bed project publishing', () => {
     )).toEqual(['public/images/poster.png'])
   })
 
-  it('runs automatic publication before the offline commit gate', async () => {
+  it('checks historical and bundled assets offline when committing', async () => {
     const hook = await readFile(resolve(process.cwd(), '.githooks/pre-commit'), 'utf8')
-    expect(hook).toContain(
-      'publish-pending --stage-registry --cleanup-local --fallback-to-git',
-    )
-    expect(hook.indexOf('publish-pending')).toBeLessThan(hook.indexOf('check --staged'))
+    expect(hook).toContain('node scripts/imgbed-publish.mjs check --staged')
+    expect(hook).toContain('node scripts/check-bundled-project-assets.mjs')
+    expect(hook).not.toContain('publish-pending')
   })
 
   describe.sequential('cross-PC fallback recovery phases', () => {

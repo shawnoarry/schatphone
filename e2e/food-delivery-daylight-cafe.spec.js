@@ -54,7 +54,7 @@ test('Daylight Cafe loads its complete bright-morning asset pack without destruc
   const identityImage = storeShell.locator('img[alt="Daylight Cafe coffee"]')
   await expect(identityImage).toHaveAttribute(
     'src',
-    /daylight-cafe\/cover\/daylight-cafe-cover-01\.png$/,
+    projectUiAssetUrl('apps/food-delivery/daylight-cafe/cover/daylight-cafe-cover-01.png'),
   )
   await expect(identityImage).toHaveCSS('object-position', '68% 50%')
   await expect
@@ -103,7 +103,7 @@ test('Daylight Cafe loads its complete bright-morning asset pack without destruc
   const detailImage = page.getByTestId('food-delivery-menu-detail-sheet').locator('img')
   await expect(detailImage).toHaveAttribute(
     'src',
-    /daylight-cafe\/products\/daylight-cafe-item-09\.png$/,
+    projectUiAssetUrl('apps/food-delivery/daylight-cafe/products/daylight-cafe-item-09.png'),
   )
   await expect(detailImage).toHaveCSS('object-fit', 'contain')
   await expect

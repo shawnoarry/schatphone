@@ -1,18 +1,19 @@
 import { describe, expect, test } from 'vitest'
 import {
-  PROJECT_ASSET_BASE_URL,
   projectAssetUrl,
   projectUiAssetUrl,
 } from '../src/lib/project-assets'
 import { resolveFoodDeliveryAssetUrl } from '../src/lib/food-shop-presentation'
 
+const siteAssets = `${import.meta.env.BASE_URL}schatphone-assets/`
+
 describe('project asset URLs', () => {
-  test('builds one canonical public image-bed URL', () => {
+  test('builds same-site asset URLs under the configured deployment base', () => {
     expect(projectAssetUrl('/images/ui-assets/apps/map/seoul map.webp')).toBe(
-      `${PROJECT_ASSET_BASE_URL}/file/schatphone-assets/images/ui-assets/apps/map/seoul%20map.webp`,
+      `${siteAssets}images/ui-assets/apps/map/seoul%20map.webp`,
     )
     expect(projectUiAssetUrl('/apps/wallet/cards/card.webp')).toBe(
-      `${PROJECT_ASSET_BASE_URL}/file/schatphone-assets/images/ui-assets/apps/wallet/cards/card.webp`,
+      `${siteAssets}images/ui-assets/apps/wallet/cards/card.webp`,
     )
   })
 
@@ -23,7 +24,7 @@ describe('project asset URLs', () => {
 
   test('migrates same-origin legacy food assets and preserves external URLs', () => {
     const expected =
-      `${PROJECT_ASSET_BASE_URL}/file/schatphone-assets/images/ui-assets/` +
+      `${siteAssets}images/ui-assets/` +
       'apps/food-delivery/moon-bistro/dish.png?v=2#hero'
     expect(
       resolveFoodDeliveryAssetUrl(
@@ -36,5 +37,15 @@ describe('project asset URLs', () => {
         origin: 'https://schatphone.example',
       }),
     ).toBe('https://images.example.com/dish.png')
+  })
+
+  test('maps an older project image URL to its bundled WebP and keeps personal uploads', () => {
+    const origin = 'https://cloudflare-imgbed-7z3.pages.dev'
+    const cover = 'images/ui-assets/apps/food-delivery/harbor-roast/cover/harbor-roast-cover-01'
+    const personal = `${origin}/file/schatphone-user/personal.png`
+
+    expect(resolveFoodDeliveryAssetUrl(`${origin}/file/schatphone-assets/${cover}.png?v=2#hero`))
+      .toBe(`${siteAssets}${cover}.webp?v=2#hero`)
+    expect(resolveFoodDeliveryAssetUrl(personal)).toBe(personal)
   })
 })

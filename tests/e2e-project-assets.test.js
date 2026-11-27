@@ -28,7 +28,7 @@ const installRouteHandler = async (request) => {
 
 describe('E2E project asset routing', () => {
   test('rejects a retryable response when the final attempt is exhausted', async () => {
-    const url = 'https://cloudflare-imgbed-7z3.pages.dev/file/schatphone-assets/test/final-500.webp'
+    const url = '/schatphone/schatphone-assets/test/final-500.webp'
     const request = {
       get: vi.fn(async () => createResponse({ status: 500, body: Buffer.from('upstream error') })),
     }
@@ -44,7 +44,7 @@ describe('E2E project asset routing', () => {
     const handler = await installRouteHandler(request)
     const route = {
       request: () => ({
-        url: () => 'https://cloudflare-imgbed-7z3.pages.dev/file/schatphone-assets/test/unrelated.webp',
+        url: () => 'http://127.0.0.1:5174/schatphone/schatphone-assets/test/unrelated.webp',
       }),
       continue: vi.fn(async () => {}),
       fulfill: vi.fn(async () => {}),
@@ -58,13 +58,13 @@ describe('E2E project asset routing', () => {
   })
 
   test('fulfills a prewarmed asset from the successful in-memory response', async () => {
-    const url = 'https://cloudflare-imgbed-7z3.pages.dev/file/schatphone-assets/test/prewarmed.webp'
+    const url = '/schatphone/schatphone-assets/test/prewarmed.webp'
     const response = createResponse({ body: Buffer.from('stable image') })
     const request = { get: vi.fn(async () => response) }
     await fetchProjectAsset(request, url, { attempts: 1 })
     const handler = await installRouteHandler(request)
     const route = {
-      request: () => ({ url: () => url }),
+      request: () => ({ url: () => `http://127.0.0.1:5174${url}` }),
       continue: vi.fn(async () => {}),
       fulfill: vi.fn(async () => {}),
     }

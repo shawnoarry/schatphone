@@ -79,7 +79,7 @@ describe('food delivery store', () => {
       rating: 4.9,
     })
     expect(store.findRestaurantById('food_seed_peach_cloud')?.image.url).toContain(
-      '/images/ui-assets/apps/food-delivery/peach-cloud/cover/peach-cloud-hero-01.png',
+      '/images/ui-assets/apps/food-delivery/peach-cloud/cover/peach-cloud-hero-01.webp',
     )
     const peachCloudMenu = store.listMenuByRestaurant('food_seed_peach_cloud')
     expect(peachCloudMenu).toHaveLength(17)
@@ -97,7 +97,7 @@ describe('food delivery store', () => {
       price: '28.00',
     })
     expect(store.findMenuItemById('food_menu_peach_grape_jasmine_tea')?.image.url).toContain(
-      '/images/ui-assets/apps/food-delivery/peach-cloud/products/peach-cloud-item-13.png',
+      '/images/ui-assets/apps/food-delivery/peach-cloud/products/peach-cloud-item-13.webp',
     )
     expect(store.findMenuItemById('food_menu_peach_osmanthus_pear_warm')).toMatchObject({
       title: 'Osmanthus Pear Warm Infusion',
@@ -105,10 +105,10 @@ describe('food delivery store', () => {
       price: '27.00',
     })
     expect(store.findMenuItemById('food_menu_peach_osmanthus_pear_warm')?.image.url).toContain(
-      '/images/ui-assets/apps/food-delivery/peach-cloud/products/peach-cloud-item-17.png',
+      '/images/ui-assets/apps/food-delivery/peach-cloud/products/peach-cloud-item-17.webp',
     )
     expect(store.findMenuItemById('food_menu_peach_golden_hour_set')?.image.url).toContain(
-      '/images/ui-assets/apps/food-delivery/peach-cloud/products/peach-cloud-item-12.png',
+      '/images/ui-assets/apps/food-delivery/peach-cloud/products/peach-cloud-item-12.webp',
     )
   })
 
@@ -119,7 +119,7 @@ describe('food delivery store', () => {
     const sugarMenu = store.listMenuByRestaurant('food_seed_sugar_lane')
 
     expect(store.findRestaurantById('food_seed_river_noodles')?.image.url).toContain(
-      '/images/ui-assets/apps/food-delivery/river-noodles/cover/river-noodles-cover-01.png',
+      '/images/ui-assets/apps/food-delivery/river-noodles/cover/river-noodles-cover-01.webp',
     )
     expect(riverMenu).toHaveLength(9)
     expect(new Set(riverMenu.map((item) => item.menuSection))).toEqual(
@@ -130,11 +130,11 @@ describe('food delivery store', () => {
       ingredients: expect.stringContaining('pickled mustard greens'),
     })
     expect(store.findMenuItemById('food_menu_river_plum_cooler')?.image.url).toContain(
-      '/images/ui-assets/apps/food-delivery/river-noodles/products/river-noodles-item-09.png',
+      '/images/ui-assets/apps/food-delivery/river-noodles/products/river-noodles-item-09.webp',
     )
 
     expect(store.findRestaurantById('food_seed_daylight_cafe')?.image.url).toContain(
-      '/images/ui-assets/apps/food-delivery/daylight-cafe/cover/daylight-cafe-cover-01.png',
+      '/images/ui-assets/apps/food-delivery/daylight-cafe/cover/daylight-cafe-cover-01.webp',
     )
     expect(daylightMenu).toHaveLength(9)
     expect(new Set(daylightMenu.map((item) => item.menuSection))).toEqual(
@@ -145,11 +145,11 @@ describe('food delivery store', () => {
       ingredients: expect.stringContaining('cheddar'),
     })
     expect(store.findMenuItemById('food_menu_daylight_vanilla_cold_brew')?.image.url).toContain(
-      '/images/ui-assets/apps/food-delivery/daylight-cafe/products/daylight-cafe-item-09.png',
+      '/images/ui-assets/apps/food-delivery/daylight-cafe/products/daylight-cafe-item-09.webp',
     )
 
     expect(store.findRestaurantById('food_seed_sugar_lane')?.image.url).toContain(
-      '/images/ui-assets/apps/food-delivery/sugar-lane/cover/sugar-lane-cover-01.png',
+      '/images/ui-assets/apps/food-delivery/sugar-lane/cover/sugar-lane-cover-01.webp',
     )
     expect(sugarMenu).toHaveLength(9)
     expect(new Set(sugarMenu.map((item) => item.menuSection))).toEqual(
@@ -160,7 +160,7 @@ describe('food delivery store', () => {
       ingredients: expect.stringContaining('pear compote'),
     })
     expect(store.findMenuItemById('food_menu_sugar_cocoa_cloud_milk')?.image.url).toContain(
-      '/images/ui-assets/apps/food-delivery/sugar-lane/products/sugar-lane-item-09.png',
+      '/images/ui-assets/apps/food-delivery/sugar-lane/products/sugar-lane-item-09.webp',
     )
   })
 
@@ -175,7 +175,7 @@ describe('food delivery store', () => {
       rating: 4.8,
     })
     expect(harborRoast?.image.url).toContain(
-      '/images/ui-assets/apps/food-delivery/harbor-roast/cover/harbor-roast-cover-01.png',
+      '/images/ui-assets/apps/food-delivery/harbor-roast/cover/harbor-roast-cover-01.webp',
     )
     expect(harborMenu).toHaveLength(13)
     expect(new Set(harborMenu.map((item) => item.menuSection))).toEqual(
@@ -193,7 +193,7 @@ describe('food delivery store', () => {
       ingredients: expect.stringContaining('sea salt'),
     })
     expect(store.findMenuItemById('food_menu_harbor_almond_butter_croissant')?.image.url).toContain(
-      '/images/ui-assets/apps/food-delivery/harbor-roast/products/harbor-roast-item-12.png',
+      '/images/ui-assets/apps/food-delivery/harbor-roast/products/harbor-roast-item-12.webp',
     )
     expect(store.findMenuItemById('food_menu_harbor_pompompurin_dockside_set')).toMatchObject({
       title: 'Pompompurin Dockside Custard Set',
@@ -201,7 +201,7 @@ describe('food delivery store', () => {
       price: '48.00',
       image: {
         url: expect.stringContaining(
-          '/images/ui-assets/apps/food-delivery/harbor-roast/products/harbor-roast-item-13.png',
+          '/images/ui-assets/apps/food-delivery/harbor-roast/products/harbor-roast-item-13.webp',
         ),
       },
     })
@@ -326,23 +326,23 @@ describe('food delivery store', () => {
     const store = useFoodDeliveryStore()
 
     expect(store.findRestaurantById('food_seed_river_noodles')?.image.url).toContain(
-      '/images/ui-assets/apps/food-delivery/river-noodles/cover/river-noodles-cover-01.png',
+      '/images/ui-assets/apps/food-delivery/river-noodles/cover/river-noodles-cover-01.webp',
     )
     expect(store.findRestaurantById('food_seed_daylight_cafe')?.image.url).toContain(
-      '/images/ui-assets/apps/food-delivery/daylight-cafe/cover/daylight-cafe-cover-01.png',
+      '/images/ui-assets/apps/food-delivery/daylight-cafe/cover/daylight-cafe-cover-01.webp',
     )
     expect(store.findMenuItemById('food_menu_river_noodles')?.image.url).toContain(
-      '/images/ui-assets/apps/food-delivery/river-noodles/products/river-noodles-item-01.png',
+      '/images/ui-assets/apps/food-delivery/river-noodles/products/river-noodles-item-01.webp',
     )
     expect(store.findMenuItemById('food_menu_cafe_latte')?.image.url).toContain(
-      '/images/ui-assets/apps/food-delivery/daylight-cafe/products/daylight-cafe-item-01.png',
+      '/images/ui-assets/apps/food-delivery/daylight-cafe/products/daylight-cafe-item-01.webp',
     )
     expect(store.findMenuItemById('food_menu_sugar_cake')).toMatchObject({
       desc: expect.stringContaining('pear compote'),
       ingredients: expect.stringContaining('vanilla mousse'),
     })
     expect(store.findMenuItemById('food_menu_sugar_cake')?.image.url).toContain(
-      '/images/ui-assets/apps/food-delivery/sugar-lane/products/sugar-lane-item-01.png',
+      '/images/ui-assets/apps/food-delivery/sugar-lane/products/sugar-lane-item-01.webp',
     )
     expect(store.findRestaurantById('food_seed_sugar_lane')?.image.url).toBe(
       'https://example.com/my-sugar-lane-cover.png',
@@ -375,7 +375,7 @@ describe('food delivery store', () => {
       rating: 4.9,
     })
     expect(jadeHearth?.image.url).toContain(
-      '/images/ui-assets/apps/food-delivery/jade-hearth/cover/jade-hearth-cover-01.png',
+      '/images/ui-assets/apps/food-delivery/jade-hearth/cover/jade-hearth-cover-01.webp',
     )
     expect(jadeMenu).toHaveLength(12)
     expect(new Set(jadeMenu.map((item) => item.menuSection))).toEqual(
@@ -389,7 +389,7 @@ describe('food delivery store', () => {
       ]),
     )
     expect(store.findMenuItemById('food_menu_jade_sesame_tangyuan')?.image.url).toContain(
-      '/images/ui-assets/apps/food-delivery/jade-hearth/products/jade-hearth-item-12.png',
+      '/images/ui-assets/apps/food-delivery/jade-hearth/products/jade-hearth-item-12.webp',
     )
   })
 
@@ -404,7 +404,7 @@ describe('food delivery store', () => {
       rating: 4.8,
     })
     expect(verdantDay?.image.url).toContain(
-      '/images/ui-assets/apps/food-delivery/verdant-day/cover/verdant-day-cover-01.png',
+      '/images/ui-assets/apps/food-delivery/verdant-day/cover/verdant-day-cover-01.webp',
     )
     expect(verdantMenu).toHaveLength(12)
     expect(new Set(verdantMenu.map((item) => item.menuSection))).toEqual(
@@ -904,7 +904,7 @@ describe('food delivery store', () => {
     )
   })
 
-  test('migrates legacy Verdant Day built-in image paths to the project image bed', () => {
+  test('migrates legacy Verdant Day built-in image paths to the bundled project images', () => {
     persistLegacyFoodDeliveryState({
       restaurants: [
         {

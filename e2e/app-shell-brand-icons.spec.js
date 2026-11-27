@@ -29,7 +29,7 @@ const seedSystem = async (page) => {
 }
 
 const expectLoadedBrandImage = async (image, fileName) => {
-  await expect(image).toHaveAttribute('src', new RegExp(`${fileName.replaceAll('.', '\\.')}($|\\?)`))
+  await expect(image).toHaveAttribute('src', projectUiAssetUrl(`shared/app-icons/${fileName}`))
   await expect
     .poll(() => image.evaluate((element) => element.complete && element.naturalWidth > 0))
     .toBe(true)

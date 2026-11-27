@@ -212,7 +212,7 @@ describe('app icon presentation helpers', () => {
     Object.entries(expected).forEach(([appId, fileName]) => {
       const meta = resolveAppIconMeta(appId, {}, 'zh-CN')
       expect(meta.imageUrl).toContain(
-        `/schatphone-assets/images/ui-assets/shared/app-icons/${fileName}`,
+        `/schatphone-assets/images/ui-assets/shared/app-icons/${fileName.replace(/\.png$/, '.webp')}`,
       )
     })
 

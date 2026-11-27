@@ -1,4 +1,4 @@
-import { projectUiAssetUrl } from './project-assets'
+import { getBundledProjectAssetPath, projectUiAssetUrl } from './project-assets'
 
 export const MAP_PLACE_MEDIA_SCHEMA_VERSION = 1
 export const MAP_PLACE_MEDIA_SLOT = Object.freeze({
@@ -3946,6 +3946,8 @@ const isHttpsUrl = (value) => {
   }
 }
 
+const isRuntimeAssetUrl = (value) => Boolean(getBundledProjectAssetPath(value)) || isHttpsUrl(value)
+
 export const validateMapPlaceMediaRecord = (record) => {
   const errors = []
   if (!record || typeof record !== 'object') return { valid: false, errors: ['record_required'] }
@@ -3973,7 +3975,7 @@ export const validateMapPlaceMediaRecord = (record) => {
     record.kind === MAP_PLACE_MEDIA_KIND.CATEGORY_FALLBACK
     && record.source?.type === FALLBACK_SOURCE_TYPE
   ) {
-    if (!record.asset || !isHttpsUrl(record.asset.url)) errors.push('fallback_asset_url')
+    if (!isRuntimeAssetUrl(record.asset?.url)) errors.push('fallback_asset_url')
     if (!Number.isFinite(record.asset?.width) || record.asset.width <= 0) errors.push('fallback_width')
     if (!Number.isFinite(record.asset?.height) || record.asset.height <= 0) errors.push('fallback_height')
     if (!String(record.asset?.mimeType || '').startsWith('image/')) errors.push('fallback_mime')
@@ -3984,7 +3986,7 @@ export const validateMapPlaceMediaRecord = (record) => {
     return { valid: errors.length === 0, errors }
   }
 
-  if (!record.asset || !isHttpsUrl(record.asset.url)) errors.push('runtime_asset_url')
+  if (!isRuntimeAssetUrl(record.asset?.url)) errors.push('runtime_asset_url')
   if (record.asset?.width !== 1600 || record.asset?.height !== 900) errors.push('runtime_dimensions')
   if (record.asset?.mimeType !== 'image/webp') errors.push('runtime_mime')
   if (!SHA256_PATTERN.test(record.asset?.sha256 || '')) errors.push('runtime_sha256')

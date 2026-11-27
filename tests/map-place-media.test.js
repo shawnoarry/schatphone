@@ -1,5 +1,7 @@
 import { describe, expect, test } from 'vitest'
-import projectAssetRegistry from '../config/project-assets.json'
+import { createHash } from 'node:crypto'
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
 import {
   MAP_PLACE_MEDIA_AUTHENTICITY_GRADE,
   MAP_PLACE_MEDIA_KIND,
@@ -276,7 +278,7 @@ describe('map place media governance', () => {
     for (const place of seoulPlaces) {
       const media = resolveMapPlaceMedia(place, 'real-seoul-v1')
       expect(validateMapPlaceMediaRecord(media).valid).toBe(true)
-      expect(media.asset?.url).toMatch(/^https:\/\//)
+      expect(media.asset?.url).toMatch(/^\/(?:schatphone\/)?schatphone-assets\//)
     }
   })
 
@@ -293,17 +295,12 @@ describe('map place media governance', () => {
     ]).toEqual([])
   })
 
-  test('registers every reviewed runtime URL at the exact path requested by the app', () => {
-    const verifiedDownloadUrls = new Set(
-      projectAssetRegistry.assets.map((asset) => asset.downloadUrl),
-    )
-    const missingRuntimeUrls = [
-      ...new Set(MAP_PLACE_MEDIA_RECORDS
-        .map((record) => record.asset?.url)
-        .filter((url) => url && !verifiedDownloadUrls.has(url))),
-    ]
-
-    expect(missingRuntimeUrls).toEqual([])
+  test('bundles the exact reviewed bytes at each requested map image path', () => {
+    for (const { asset } of MAP_PLACE_MEDIA_RECORDS) {
+      const path = asset.url.replace(/^\/(?:schatphone\/)?/, '')
+      const bytes = readFileSync(resolve('public', path))
+      expect(createHash('sha256').update(bytes).digest('hex'), asset.url).toBe(asset.sha256)
+    }
   })
 
   test('keeps exact heroes separate from detail-only area atmosphere', () => {
@@ -339,13 +336,13 @@ describe('map place media governance', () => {
     ])
   })
 
-  test('keeps every original real pilot asset on the verified project image bed with traceable Commons attribution', () => {
+  test('serves every original real pilot asset with the site and preserves Commons attribution', () => {
     for (const placeId of REAL_PILOT_PLACE_IDS) {
       const record = MAP_PLACE_MEDIA_RECORDS.find((candidate) => (
         candidate.placeId === placeId && candidate.source.provider === 'wikimedia_commons'
       ))
       expect(record).toBeTruthy()
-      expect(record.asset.url).toMatch(/^https:\/\/cloudflare-imgbed-7z3\.pages\.dev\/file\/schatphone-assets\//)
+      expect(record.asset.url).toMatch(/^\/(?:schatphone\/)?schatphone-assets\//)
       expect(record.source.provider).toBe('wikimedia_commons')
       expect(record.source.sourcePageUrl).toMatch(/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/)
       expect(record.source.licenseId).toMatch(/^(CC0|CC BY(?:-SA)? [234]\.0)$/)

@@ -1,3 +1,4 @@
+import { projectUiAssetUrl } from '../src/lib/project-assets'
 import { beforeEach, describe, expect, test, vi } from 'vitest'
 import { createPinia, setActivePinia } from 'pinia'
 import { flushPromises, mount } from '@vue/test-utils'
@@ -64,7 +65,7 @@ describe('FoodDeliveryView', () => {
     )
     expect(
       wrapper.get('[data-testid="food-delivery-platform-rider"] img').attributes('src'),
-    ).toContain('delivery-rider-mascot-01.png')
+    ).toBe(projectUiAssetUrl('apps/food-delivery/platform/decorations/mascot/delivery-rider-mascot-01.png'))
     expect(wrapper.get('[data-testid="food-delivery-platform-banner-rail"]').text()).not.toContain(
       '免配送权益',
     )
@@ -105,7 +106,7 @@ describe('FoodDeliveryView', () => {
     ).toBe('platform/categories/icons/category-pizza-01.png')
     expect(
       wrapper.get('[data-testid="food-delivery-category-image-pizza"]').attributes('src'),
-    ).toContain('platform/categories/icons/category-pizza-01.png')
+    ).toBe(projectUiAssetUrl('apps/food-delivery/platform/categories/icons/category-pizza-01.png'))
     expect(wrapper.find('[data-testid="food-delivery-category-nearby"]').exists()).toBe(false)
     expect(wrapper.find('[data-testid="food-delivery-category-grocery_delivery"]').exists()).toBe(
       true,
@@ -651,7 +652,7 @@ describe('FoodDeliveryView', () => {
     expect(wrapper.get('[data-asset-slot="platform-orders-empty-receipt"]').exists()).toBe(true)
     expect(
       wrapper.get('[data-asset-slot="platform-orders-empty-receipt"] img').attributes('src'),
-    ).toContain('platform/orders/platform-orders-empty-receipt-01.png')
+    ).toBe(projectUiAssetUrl('apps/food-delivery/platform/orders/platform-orders-empty-receipt-01.png'))
     expect(
       wrapper
         .get('[data-asset-slot="platform-orders-empty-receipt"] img')
@@ -865,7 +866,7 @@ describe('FoodDeliveryView', () => {
     expect(wrapper.get('[data-asset-slot="platform-checkout-takeout-bag"]').exists()).toBe(true)
     expect(
       wrapper.get('[data-asset-slot="platform-checkout-takeout-bag"] img').attributes('src'),
-    ).toContain('platform/orders/platform-checkout-takeout-bag-01.png')
+    ).toBe(projectUiAssetUrl('apps/food-delivery/platform/orders/platform-checkout-takeout-bag-01.png'))
     expect(
       wrapper
         .get('[data-asset-slot="platform-checkout-takeout-bag"] img')
@@ -931,7 +932,7 @@ describe('FoodDeliveryView', () => {
     expect(wrapper.get('[data-asset-slot="platform-order-status-placed"]').exists()).toBe(true)
     expect(
       wrapper.get('[data-asset-slot="platform-order-status-placed"] img').attributes('src'),
-    ).toContain('platform/orders/platform-order-status-placed-01.png')
+    ).toBe(projectUiAssetUrl('apps/food-delivery/platform/orders/platform-order-status-placed-01.png'))
     expect(wrapper.find('[data-testid="food-delivery-platform-bottom-nav"]').exists()).toBe(false)
 
     order.status = FOOD_DELIVERY_ORDER_STATUS.COOKING
@@ -947,7 +948,7 @@ describe('FoodDeliveryView', () => {
     expect(wrapper.get('[data-asset-slot="platform-order-status-preparing"]').exists()).toBe(true)
     expect(
       wrapper.get('[data-asset-slot="platform-order-status-preparing"] img').attributes('src'),
-    ).toContain('platform/orders/platform-order-status-preparing-01.png')
+    ).toBe(projectUiAssetUrl('apps/food-delivery/platform/orders/platform-order-status-preparing-01.png'))
 
     for (const [status, assetKey] of [
       [FOOD_DELIVERY_ORDER_STATUS.RIDER_PICKUP, 'delivering'],
@@ -957,8 +958,8 @@ describe('FoodDeliveryView', () => {
       order.status = status
       await flushPromises()
       const statusImage = wrapper.get(`[data-asset-slot="platform-order-status-${assetKey}"] img`)
-      expect(statusImage.attributes('src')).toContain(
-        `platform/orders/platform-order-status-${assetKey}-01.png`,
+      expect(statusImage.attributes('src')).toBe(
+        projectUiAssetUrl(`apps/food-delivery/platform/orders/platform-order-status-${assetKey}-01.png`),
       )
       expect(statusImage.attributes('data-asset-placeholder')).toBeUndefined()
     }
@@ -982,8 +983,8 @@ describe('FoodDeliveryView', () => {
     const merchantMark = wrapper.get(
       '[data-asset-slot="platform-merchant-mark-platform_hanwoo_gukbap"] img',
     )
-    expect(merchantMark.attributes('src')).toContain(
-      'platform/orders/merchant-marks/platform-merchant-mark-hanwoo-01.png',
+    expect(merchantMark.attributes('src')).toBe(
+      projectUiAssetUrl('apps/food-delivery/platform/orders/merchant-marks/platform-merchant-mark-hanwoo-01.png'),
     )
     expect(merchantMark.attributes('data-asset-placeholder')).toBeUndefined()
 
@@ -1581,8 +1582,8 @@ describe('FoodDeliveryView', () => {
     const daylightDetailImage = wrapper
       .get('[data-testid="food-delivery-menu-detail-sheet"]')
       .get('img')
-    expect(daylightDetailImage.attributes('src')).toContain(
-      'daylight-cafe/products/daylight-cafe-item-01.png',
+    expect(daylightDetailImage.attributes('src')).toBe(
+      projectUiAssetUrl('apps/food-delivery/daylight-cafe/products/daylight-cafe-item-01.png'),
     )
     expect(daylightDetailImage.classes()).toContain('object-contain')
     await wrapper.get('[data-testid="food-delivery-menu-detail-close"]').trigger('click')
@@ -2682,7 +2683,7 @@ describe('FoodDeliveryView', () => {
         '[data-testid="food-delivery-menu-detail-sheet"] [data-asset-role="combo-tray"]',
       )
       expect(trayImage.attributes('data-required-asset')).toBe(assetPath)
-      expect(trayImage.attributes('src')).toContain(assetPath)
+      expect(trayImage.attributes('src')).toBe(projectUiAssetUrl(`apps/food-delivery/${assetPath}`))
       await wrapper.get('[data-testid="food-delivery-menu-detail-close"]').trigger('click')
     }
 

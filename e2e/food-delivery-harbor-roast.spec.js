@@ -270,7 +270,7 @@ test('Harbor Roast runs its branded campaigns, dine-in checkout, and order detai
   const harborAppStoreItem = page.getByTestId('app-store-item-shop_app_food_seed_harbor_roast')
   await expect(harborAppStoreItem.locator('img')).toHaveAttribute(
     'src',
-    /harbor-roast-app-icon-01\.png$/,
+    projectUiAssetUrl('apps/food-delivery/harbor-roast/brand/harbor-roast-app-icon-01.png'),
   )
   await harborAppStoreItem.click()
   await expect(page.getByTestId('app-store-shop-app-meta')).toContainText(
@@ -285,5 +285,5 @@ test('Harbor Roast runs its branded campaigns, dine-in checkout, and order detai
     page.locator(
       '[data-testid="app-store-shop-cover"]:visible img, [data-testid="app-store-shop-cover-sheet"]:visible img',
     ),
-  ).toHaveAttribute('src', /harbor-roast-cover-01\.png$/)
+  ).toHaveAttribute('src', projectUiAssetUrl('apps/food-delivery/harbor-roast/cover/harbor-roast-cover-01.png'))
 })

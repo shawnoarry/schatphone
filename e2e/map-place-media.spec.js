@@ -1,7 +1,4 @@
 import { createHash } from 'node:crypto'
-import { mkdir } from 'node:fs/promises'
-import { join } from 'node:path'
-import { fileURLToPath } from 'node:url'
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
 import {
@@ -17,9 +14,6 @@ import {
 } from './helpers/project-assets.js'
 
 const OPENFREEMAP_HOST = 'tiles.openfreemap.org'
-const VISUAL_EVIDENCE_DIR = fileURLToPath(
-  new URL('../output/e2e/map-place-media/', import.meta.url),
-)
 const deterministicStyle = {
   version: 8,
   name: 'SchatPhone deterministic place-media map style',
@@ -149,10 +143,8 @@ const expectNoHorizontalOverflow = async (page) => {
 }
 
 const captureVisualEvidence = async (page, testInfo, name) => {
-  await mkdir(VISUAL_EVIDENCE_DIR, { recursive: true })
   const filename = `${testInfo.project.name}-${name}.png`
   const body = await page.screenshot({
-    path: join(VISUAL_EVIDENCE_DIR, filename),
     animations: 'disabled',
   })
   await testInfo.attach(filename, { body, contentType: 'image/png' })

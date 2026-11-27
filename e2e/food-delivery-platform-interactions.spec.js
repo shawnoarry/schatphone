@@ -7,6 +7,10 @@ import {
   prewarmRequiredProjectAssets,
 } from './helpers/project-assets.js'
 
+const platformMenuImageName = (merchant, index) => projectUiAssetUrl(
+  `apps/food-delivery/platform/menus/${merchant}/menu-item-${String(index + 1).padStart(2, '0')}.png`,
+).split('/').pop()
+
 const expectNoHorizontalOverflow = async (page) => {
   const hasHorizontalOverflow = await page.evaluate(
     () => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1,
@@ -40,13 +44,13 @@ test('Food Platform controls and checkout produce a complete in-app order flow',
   ]
   const platformOrderAssetResults = await Promise.all(
     platformOrderAssetPaths.map(async (assetPath) => {
-      const response = await fetchProjectAsset(
-        page.request,
-        projectUiAssetUrl(`apps/food-delivery/${assetPath}`),
-      )
+      const url = projectUiAssetUrl(`apps/food-delivery/${assetPath}`)
+      const response = await fetchProjectAsset(page.request, url)
       return {
         assetPath,
-        loaded: response.status === 200 && response.headers['content-type']?.startsWith('image/png'),
+        loaded: response.status === 200 && response.headers['content-type']?.startsWith(
+          url.endsWith('.webp') ? 'image/webp' : 'image/png',
+        ),
       }
     }),
   )
@@ -241,7 +245,7 @@ test('Food Platform controls and checkout produce a complete in-app order flow',
   await expect(page.locator('[data-platform-menu-image]').first()).toHaveClass(/h-28/)
   await expect(page.locator('[data-platform-menu-image]').first().locator('img')).toHaveAttribute(
     'src',
-    /platform\/menus\/hanwoo-gukbap\/menu-item-01\.png/,
+    projectUiAssetUrl('apps/food-delivery/platform/menus/hanwoo-gukbap/menu-item-01.png'),
   )
   const hanwooMenuImages = page.locator('[data-platform-menu-image] img')
   await expect
@@ -261,7 +265,7 @@ test('Food Platform controls and checkout produce a complete in-app order flow',
         complete: true,
         width: 768,
         height: 768,
-        src: `menu-item-${String(index + 1).padStart(2, '0')}.png`,
+        src: platformMenuImageName('hanwoo-gukbap', index),
         missing: null,
       })),
     )
@@ -298,7 +302,7 @@ test('Food Platform controls and checkout produce a complete in-app order flow',
   const checkoutArtwork = page.locator('[data-asset-slot="platform-checkout-takeout-bag"] img')
   await expect(checkoutArtwork).toHaveAttribute(
     'src',
-    /platform\/orders\/platform-checkout-takeout-bag-01\.png/,
+    projectUiAssetUrl('apps/food-delivery/platform/orders/platform-checkout-takeout-bag-01.png'),
   )
   await expect(checkoutArtwork).not.toHaveAttribute('data-asset-missing', 'true')
   await expect
@@ -330,7 +334,7 @@ test('Food Platform controls and checkout produce a complete in-app order flow',
   const placedArtwork = page.locator('[data-asset-slot="platform-order-status-placed"] img')
   await expect(placedArtwork).toHaveAttribute(
     'src',
-    /platform\/orders\/platform-order-status-placed-01\.png/,
+    projectUiAssetUrl('apps/food-delivery/platform/orders/platform-order-status-placed-01.png'),
   )
   await expect(placedArtwork).not.toHaveAttribute('data-asset-missing', 'true')
   await expect
@@ -373,7 +377,7 @@ test('Food Platform controls and checkout produce a complete in-app order flow',
   )
   await expect(merchantMarkImage).toHaveAttribute(
     'src',
-    /platform\/orders\/merchant-marks\/platform-merchant-mark-hanwoo-01\.png/,
+    projectUiAssetUrl('apps/food-delivery/platform/orders/merchant-marks/platform-merchant-mark-hanwoo-01.png'),
   )
   await expect
     .poll(() =>
@@ -464,7 +468,7 @@ test('Food Platform returns to the originating Home screen after internal naviga
         complete: true,
         width: 768,
         height: 768,
-        src: `menu-item-${String(index + 1).padStart(2, '0')}.png`,
+        src: platformMenuImageName('sushi-hana', index),
         missing: null,
       })),
     )
@@ -529,6 +533,7 @@ test('Food Platform serves every menu family and loads the selected texture fixe
           assetPath,
           status: response.status,
           contentType: response.headers['content-type'] || '',
+          expectedContentType: url.endsWith('.webp') ? 'image/webp' : 'image/png',
         }
       }),
     )
@@ -536,7 +541,7 @@ test('Food Platform serves every menu family and loads the selected texture fixe
   }
   expect(
     assetResponses.filter(
-      (response) => response.status !== 200 || !response.contentType.startsWith('image/png'),
+      (response) => response.status !== 200 || !response.contentType.startsWith(response.expectedContentType),
     ),
   ).toEqual([])
 
@@ -572,13 +577,13 @@ test('Food Platform serves every menu family and loads the selected texture fixe
           complete: true,
           width: 768,
           height: 768,
-          src: `menu-item-${String(index + 1).padStart(2, '0')}.png`,
+          src: platformMenuImageName(assetKey, index),
           missing: null,
         })),
       )
     await expect(menuImages.first()).toHaveAttribute(
       'src',
-      new RegExp(`platform/menus/${assetKey}/menu-item-01\\.png`),
+      projectUiAssetUrl(`apps/food-delivery/platform/menus/${assetKey}/menu-item-01.png`),
     )
     await expectNoHorizontalOverflow(page)
   }

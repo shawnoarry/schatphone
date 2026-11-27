@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+import { projectUiAssetUrl } from '../src/lib/project-assets.js'
 import { navigateInsideUnlockedApp, unlockToHome } from './helpers/navigation.js'
 import {
   installProjectAssetRoute,
@@ -68,7 +69,9 @@ test('reusable discovery templates stay distinct and menu mosaic can be reassign
     const identityImage = storeShell.locator(`img[alt="${templateCase.identityAlt}"]`).first()
     await expect(identityImage).toHaveAttribute(
       'src',
-      new RegExp(`${templateCase.assetSlug}/cover/${templateCase.assetSlug}-cover-01\\.png$`),
+      projectUiAssetUrl(
+        `apps/food-delivery/${templateCase.assetSlug}/cover/${templateCase.assetSlug}-cover-01.png`,
+      ),
     )
     await expect
       .poll(() =>
@@ -134,7 +137,7 @@ test('reusable discovery templates stay distinct and menu mosaic can be reassign
     const detailImage = detailSheet.locator('img')
     await expect(detailImage).toHaveAttribute(
       'src',
-      new RegExp(`${templateCase.assetSlug}/products/${templateCase.assetSlug}-item-\\d{2}\\.png$`),
+      new RegExp(`/schatphone-assets/images/ui-assets/apps/food-delivery/${templateCase.assetSlug}/products/${templateCase.assetSlug}-item-\\d{2}\\.(?:png|webp)$`),
     )
     await expect
       .poll(() =>

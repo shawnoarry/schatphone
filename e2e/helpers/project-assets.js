@@ -1,6 +1,6 @@
-import { projectUiAssetUrl } from '../../src/lib/project-assets.js'
+import { PROJECT_ASSET_PUBLIC_PREFIX, projectUiAssetUrl } from '../../src/lib/project-assets.js'
 
-const PROJECT_ASSET_PREFIX = 'https://cloudflare-imgbed-7z3.pages.dev/file/schatphone-assets/'
+const PROJECT_ASSET_ROUTE = `**/${PROJECT_ASSET_PUBLIC_PREFIX}**`
 const DEFAULT_ATTEMPTS = 5
 const DEFAULT_TIMEOUT_MS = 10_000
 const DEFAULT_CONCURRENCY = 2
@@ -122,6 +122,9 @@ const requiredAssetUrl = (assetPath) => {
   const normalizedPath = String(assetPath || '').trim()
   if (!normalizedPath) return ''
   if (/^https?:\/\//i.test(normalizedPath)) return normalizedPath
+  if (normalizedPath.startsWith('/') && normalizedPath.includes(`/${PROJECT_ASSET_PUBLIC_PREFIX}`)) {
+    return normalizedPath
+  }
   if (normalizedPath.startsWith('apps/')) return projectUiAssetUrl(normalizedPath)
   return projectUiAssetUrl(`apps/food-delivery/${normalizedPath}`)
 }
@@ -135,9 +138,10 @@ export const prewarmRequiredProjectAssets = async (page, options = {}) => {
 }
 
 export const installProjectAssetRoute = async (page) => {
-  await page.route(`${PROJECT_ASSET_PREFIX}**`, async (route) => {
+  await page.route(PROJECT_ASSET_ROUTE, async (route) => {
     const url = route.request().url()
-    const cached = assetCache.get(url)
+    const { pathname, search } = new URL(url)
+    const cached = assetCache.get(url) ?? assetCache.get(`${pathname}${search}`)
     if (!cached) {
       await route.continue()
       return

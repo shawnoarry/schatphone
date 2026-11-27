@@ -1330,7 +1330,7 @@ describe('Home folder entries', () => {
         .get('[data-testid="home-folder-entry-image-shop_app_food_seed_harbor_roast"]')
         .attributes('src'),
     ).toContain(
-      '/images/ui-assets/apps/food-delivery/harbor-roast/brand/harbor-roast-app-icon-01.png',
+      '/images/ui-assets/apps/food-delivery/harbor-roast/brand/harbor-roast-app-icon-01.webp',
     )
     expect(
       wrapper

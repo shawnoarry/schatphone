@@ -46,6 +46,7 @@ import {
   normalizeAppStoreMiniAppPlacements,
 } from '../lib/app-store-mini-app-placement'
 import {
+  foodDeliveryAssetKey,
   resolveFoodShopDefaultIdentity,
   resolveFoodShopDefaultTemplateId,
 } from '../lib/food-shop-presentation'
@@ -4140,12 +4141,7 @@ const foodImageUrl = (item) => {
   return ''
 }
 
-const foodDeliveryRequiredAssetPath = (item) => {
-  const url = foodImageUrl(item)
-  const marker = 'images/ui-assets/apps/food-delivery/'
-  const markerIndex = url.indexOf(marker)
-  return markerIndex >= 0 ? url.slice(markerIndex + marker.length) : ''
-}
+const foodDeliveryRequiredAssetPath = (item) => foodDeliveryAssetKey(foodImageUrl(item))
 
 const dashGrillOptionMenuItem = (option = {}) =>
   option.menuItemId

@@ -1,7 +1,7 @@
 <script setup>
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useI18n } from '../composables/useI18n'
-import { resolveFoodDeliveryAssetUrl } from '../lib/food-shop-presentation'
+import { foodDeliveryAssetKey, resolveFoodDeliveryAssetUrl } from '../lib/food-shop-presentation'
 
 const props = defineProps({
   restaurant: { type: Object, required: true },
@@ -377,12 +377,7 @@ const visibleMerchandise = computed(() => {
 const imageUrl = (item = {}) =>
   item.image?.sourceType === 'url' ? resolveFoodDeliveryAssetUrl(item.image.url) : ''
 
-const requiredAssetPath = (item = {}) => {
-  const url = imageUrl(item)
-  const marker = 'images/ui-assets/apps/food-delivery/'
-  const markerIndex = url.indexOf(marker)
-  return markerIndex >= 0 ? url.slice(markerIndex + marker.length) : ''
-}
+const requiredAssetPath = (item = {}) => foodDeliveryAssetKey(imageUrl(item))
 
 const hideBrokenImage = (event) => {
   const image = event?.currentTarget
