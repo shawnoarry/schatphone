@@ -1,6 +1,7 @@
 <script setup>
 import { computed, ref, watch } from 'vue'
 import { useI18n } from '../composables/useI18n'
+import { foodDeliveryAssetKey } from '../lib/food-shop-presentation'
 import {
   getDashGrillMenuSearchValues,
   resolveDashGrillTicketNumber,
@@ -81,12 +82,7 @@ const imageUrl = (item = {}) => {
   return ''
 }
 
-const requiredAssetPath = (item = {}) => {
-  const url = imageUrl(item)
-  const marker = 'images/ui-assets/apps/food-delivery/'
-  const markerIndex = url.indexOf(marker)
-  return markerIndex >= 0 ? url.slice(markerIndex + marker.length) : ''
-}
+const requiredAssetPath = (item = {}) => foodDeliveryAssetKey(imageUrl(item))
 
 const handleImageError = (event) => {
   const image = event?.currentTarget
